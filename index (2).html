@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bean & Bliss Café</title>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+</head>
+<body>
+
+    <!-- navbar -->
+    <nav id="navbar-main">
+        <a href="#home" class="logo">
+            <img src="img/logo.png" alt="Bean & Bliss">
+        </a>
+        <i class="bx bx-menu" id="menu-icon"></i>
+        <ul class="navbar">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#product">Products</a></li>
+            <li><a href="#customer">Customers</a></li>
+        </ul>
+        <div class="nav-icon">
+            <i class="bx bx-cart" id="cart-icon">
+                <span class="cart-count" id="cart-count">0</span>
+            </i>
+            <i class="bx bx-search" id="searchicon"></i>
+        </div>
+        <div class="search-box">
+            <input type="search" placeholder="Search products...">
+        </div>
+    </nav>
+
+    <!-- cart sidebar -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <div class="cart" id="cart">
+        <div class="cart-header">
+            <h2 class="cart-title"><i class="bx bx-cart"></i> Your Cart</h2>
+            <i class="fa-solid fa-xmark" id="cart-close"></i>
+        </div>
+        <div class="cart-content"></div>
+        <div class="cart-footer">
+            <div class="total">
+                <div class="total-title">Total</div>
+                <div class="total-price">Rs.0</div>
+            </div>
+            <button class="btn-buy">Order Now <i class="bx bx-right-arrow-alt"></i></button>
+        </div>
+    </div>
+
+    <!-- order popup -->
+    <div class="order-overlay" id="order-overlay"></div>
+    <div class="order-popup" id="order-popup">
+        <div class="popup-header">
+            <h2>🛵 Delivery Details</h2>
+            <p>Fill in your details to place the order</p>
+        </div>
+        <div class="popup-body">
+            <div class="input-group">
+                <i class="fa-regular fa-user"></i>
+                <input type="text" id="o-name" placeholder="Full Name" required>
+            </div>
+            <div class="input-group">
+                <i class="fa-solid fa-phone"></i>
+                <input type="tel" id="o-phone" placeholder="Phone Number" required>
+            </div>
+            <div class="input-group">
+                <i class="fa-regular fa-envelope"></i>
+                <input type="email" id="o-email" placeholder="Email Address" required>
+            </div>
+            <div class="input-group">
+                <i class="fa-solid fa-location-dot"></i>
+                <input type="text" id="o-address" placeholder="Delivery Address" required>
+            </div>
+            <div class="input-group">
+                <i class="fa-solid fa-city"></i>
+                <input type="text" id="o-city" placeholder="City" required>
+            </div>
+            <div class="order-summary" id="order-summary"></div>
+        </div>
+        <div class="popup-footer">
+            <button id="place-order"><i class="bx bx-check-circle"></i> Place Order</button>
+            <button id="popup-close">Cancel</button>
+        </div>
+    </div>
+
+    <!-- success popup -->
+    <div class="success-overlay" id="success-overlay"></div>
+    <div class="success-popup" id="success-popup">
+        <div class="success-icon">✅</div>
+        <h2>Order Placed!</h2>
+        <p id="success-msg">Your order has been confirmed. We'll deliver soon!</p>
+        <button id="success-close">Continue Shopping</button>
+    </div>
+
+    <!-- home -->
+    <section class="home" id="home">
+        <div class="home-text">
+            <span class="home-tag">Premium Coffee Experience</span>
+            <h1>Where Every<br>Sip Tells a<br><span>Story.</span></h1>
+            <p>Rare single-origin beans. Dark ambiance. Unhurried mornings. Welcome to Bean & Bliss — a sanctuary for those who take their coffee seriously.</p>
+            <div class="home-btns">
+                <a href="#product" class="btn">Shop Now <i class="bx bx-right-arrow-alt"></i></a>
+                <a href="#about" class="btn btn-outline">Our Story</a>
+            </div>
+            <div class="home-stats">
+                <div class="stat"><span>500+</span><p>Happy Customers</p></div>
+                <div class="stat"><span>20+</span><p>Coffee Varieties</p></div>
+                <div class="stat"><span>5★</span><p>Rated Café</p></div>
+            </div>
+        </div>
+        <div class="home-img">
+            <img src="img/main.png" alt="Coffee">
+        </div>
+    </section>
+
+    <!-- about -->
+    <section class="about" id="about">
+        <div class="about-img">
+            <img src="img/ab1.png" alt="About Us">
+            <div class="about-badge">Est. 2018</div>
+        </div>
+        <div class="about-text">
+            <span class="section-tag">Our Story</span>
+            <h2>Our Coffee Story</h2>
+            <p>Welcome to Bean & Bliss Café, where every cup of coffee is crafted with passion and care. We are dedicated to creating a warm and relaxing environment for coffee lovers to enjoy freshly brewed beverages, delicious snacks, and friendly service.</p>
+            <p>At Bean & Bliss Café, we believe coffee is more than just a drink — it is an experience that brings people together. Our skilled baristas carefully prepare every cup using high-quality coffee beans to ensure rich flavor and freshness in every sip.</p>
+            <div class="about-features">
+                <div class="feature"><i class="bx bx-coffee"></i><span>Premium Beans</span></div>
+                <div class="feature"><i class="bx bx-award"></i><span>Award Winning</span></div>
+                <div class="feature"><i class="bx bx-cycling"></i><span>Fast Delivery</span></div>
+            </div>
+            <a href="#product" class="btn">Explore Menu <i class="bx bx-right-arrow-alt"></i></a>
+        </div>
+    </section>
+
+    <!-- products -->
+    <section class="product" id="product">
+        <div class="heading">
+            <span class="section-tag">Menu</span>
+            <h2>Our Popular Products</h2>
+            <p>Handcrafted with care, served with love</p>
+        </div>
+        <div class="product-container">
+            <div class="box">
+                <div class="box-img-wrap">
+                    <img src="img/p1.png" alt="Americano 1">
+                    <div class="box-overlay"><span>View Details</span></div>
+                </div>
+                <h3 class="p-title">Americano Pure 1</h3>
+                <div class="content">
+                    <span class="price">Rs.7500</span>
+                    <a href="#" class="add-cart"><i class="bx bx-cart-add"></i> Add To Cart</a>
+                </div>
+            </div>
+            <div class="box">
+                <div class="box-img-wrap">
+                    <img src="img/p2.png" alt="Americano 2">
+                    <div class="box-overlay"><span>View Details</span></div>
+                </div>
+                <h3 class="p-title">Americano Pure 2</h3>
+                <div class="content">
+                    <span class="price">Rs.7500</span>
+                    <a href="#" class="add-cart"><i class="bx bx-cart-add"></i> Add To Cart</a>
+                </div>
+            </div>
+            <div class="box">
+                <div class="box-img-wrap">
+                    <img src="img/p3.png" alt="Americano 3">
+                    <div class="box-overlay"><span>View Details</span></div>
+                </div>
+                <h3 class="p-title">Americano Pure 3</h3>
+                <div class="content">
+                    <span class="price">Rs.7500</span>
+                    <a href="#" class="add-cart"><i class="bx bx-cart-add"></i> Add To Cart</a>
+                </div>
+            </div>
+            <div class="box">
+                <div class="box-img-wrap">
+                    <img src="img/p4.png" alt="Americano 4">
+                    <div class="box-overlay"><span>View Details</span></div>
+                </div>
+                <h3 class="p-title">Americano Pure 4</h3>
+                <div class="content">
+                    <span class="price">Rs.7500</span>
+                    <a href="#" class="add-cart"><i class="bx bx-cart-add"></i> Add To Cart</a>
+                </div>
+            </div>
+            <div class="box">
+                <div class="box-img-wrap">
+                    <img src="img/p5.png" alt="Americano 5">
+                    <div class="box-overlay"><span>View Details</span></div>
+                </div>
+                <h3 class="p-title">Americano Pure 5</h3>
+                <div class="content">
+                    <span class="price">Rs.7500</span>
+                    <a href="#" class="add-cart"><i class="bx bx-cart-add"></i> Add To Cart</a>
+                </div>
+            </div>
+            <div class="box">
+                <div class="box-img-wrap">
+                    <img src="img/p6.png" alt="Americano 6">
+                    <div class="box-overlay"><span>View Details</span></div>
+                </div>
+                <h3 class="p-title">Americano Pure 6</h3>
+                <div class="content">
+                    <span class="price">Rs.7500</span>
+                    <a href="#" class="add-cart"><i class="bx bx-cart-add"></i> Add To Cart</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- customers -->
+    <section class="customer" id="customer">
+        <div class="heading">
+            <span class="section-tag">Testimonials</span>
+            <h2>Our Happy Customers</h2>
+            <p>What our customers say about us</p>
+        </div>
+        <div class="customer-container">
+            <div class="box">
+                <div class="stars">
+                    <i class="bx bxs-star"></i><i class="bx bxs-star"></i><i class="bx bxs-star"></i>
+                    <i class="bx bxs-star"></i><i class="bx bxs-star"></i>
+                </div>
+                <p>"The best coffee I've ever had! The Americano has the perfect balance of strength and smoothness. I order it every morning and it never disappoints."</p>
+                <div class="customer-info">
+                    <img src="img/rev1.jpg" alt="Chamath">
+                    <div>
+                        <h2>Chamath Fernando</h2>
+                        <span>Regular Customer</span>
+                    </div>
+                </div>
+            </div>
+            <div class="box">
+                <div class="stars">
+                    <i class="bx bxs-star"></i><i class="bx bxs-star"></i><i class="bx bxs-star"></i>
+                    <i class="bx bxs-star"></i><i class="bx bxs-star"></i>
+                </div>
+                <p>"Amazing atmosphere and even better coffee! The delivery is always on time and the packaging keeps everything fresh. Highly recommended!"</p>
+                <div class="customer-info">
+                    <img src="img/rev2.jpg" alt="Avindya">
+                    <div>
+                        <h2>Avindya Gunathilaka</h2>
+                        <span>Coffee Enthusiast</span>
+                    </div>
+                </div>
+            </div>
+            <div class="box">
+                <div class="stars">
+                    <i class="bx bxs-star"></i><i class="bx bxs-star"></i><i class="bx bxs-star"></i>
+                    <i class="bx bxs-star"></i><i class="bx bxs-star"></i>
+                </div>
+                <p>"Bean & Bliss has completely changed my morning routine. The quality is outstanding and the online ordering is so easy. Love this place!"</p>
+                <div class="customer-info">
+                    <img src="img/rev3.jpg" alt="Thinuri">
+                    <div>
+                        <h2>Thinuri Fernando</h2>
+                        <span>Loyal Customer</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- footer -->
+    <footer class="footer" id="footer">
+        <div class="footer-box">
+            <h3>Bean & Bliss Café</h3>
+            <p>Crafting perfect cups since 2018. We source the finest single-origin beans to bring you an unforgettable coffee experience, delivered right to your door.</p>
+            <div class="social">
+                <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+            </div>
+        </div>
+        <div class="footer-box">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="#home"><i class="bx bx-chevron-right"></i> Home</a></li>
+                <li><a href="#about"><i class="bx bx-chevron-right"></i> About Us</a></li>
+                <li><a href="#product"><i class="bx bx-chevron-right"></i> Products</a></li>
+                <li><a href="#customer"><i class="bx bx-chevron-right"></i> Customers</a></li>
+            </ul>
+        </div>
+        <div class="footer-box">
+            <h3>Support</h3>
+            <ul>
+                <li><a href="#"><i class="bx bx-chevron-right"></i> Help & Support</a></li>
+                <li><a href="#"><i class="bx bx-chevron-right"></i> Return Policy</a></li>
+                <li><a href="#"><i class="bx bx-chevron-right"></i> Terms of Use</a></li>
+                <li><a href="#"><i class="bx bx-chevron-right"></i> Privacy Policy</a></li>
+            </ul>
+        </div>
+        <div class="footer-box">
+            <h3>Contact Us</h3>
+            <div class="contact">
+                <span><i class="fa-solid fa-location-dot"></i> 31/A Wennappuwa West, Wennappuwa</span>
+                <span><i class="fa-solid fa-phone"></i> +94 77 123-4563</span>
+                <span><i class="fa-regular fa-envelope"></i> coffee@gmail.com</span>
+                <span><i class="fa-regular fa-clock"></i> Open: 7AM – 10PM Daily</span>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 Bean & Bliss Café. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
